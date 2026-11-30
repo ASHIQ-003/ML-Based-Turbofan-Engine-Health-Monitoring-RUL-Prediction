@@ -1,0 +1,86 @@
+experiment:
+  name: stage1_fd001_tabular_benchmark
+  subset: FD001
+  split_manifest: data/processed/splits/FD001_splits.json
+  raw_dir: data/raw
+  seeds:
+    - 42
+    - 101
+    - 202
+
+features:
+  modes:
+    - snapshot
+    - causal_temporal
+  rolling_windows:
+    - 5
+    - 15
+    - 30
+  init_baseline_cycles: 10
+  include_cycle: true
+  std_threshold: 1.0e-4
+  use_regime_normalization: false
+  scale_features: true
+
+targets:
+  rul_caps:
+    - 125
+    - null
+  eval_against_uncapped_truth: true
+  test_range_rul_threshold: 145
+
+evaluation:
+  early_denom: 13.0
+  late_denom: 10.0
+  cv_folds: 5
+
+models:
+  mean_baseline:
+    type: dummy_mean
+    deterministic: true
+    params: {}
+  linear_regression:
+    type: linear_regression
+    deterministic: true
+    params: {}
+  ridge:
+    type: ridge
+    deterministic: true
+    params:
+      alpha: 10.0
+  random_forest:
+    type: random_forest
+    deterministic: false
+    params:
+      n_estimators: 200
+      max_depth: 16
+      min_samples_leaf: 5
+      max_features: 0.5
+      n_jobs: -1
+  xgboost:
+    type: xgboost
+    deterministic: false
+    params:
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: 5
+      min_child_weight: 5
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_lambda: 2.0
+      tree_method: hist
+      n_jobs: -1
+  lightgbm:
+    type: lightgbm
+    deterministic: false
+    params:
+      n_estimators: 400
+      learning_rate: 0.05
+      num_leaves: 31
+      min_child_samples: 20
+      subsample: 0.8
+      subsample_freq: 1
+      colsample_bytree: 0.8
+      reg_lambda: 2.0
+      n_jobs: -1
+      verbose: -1

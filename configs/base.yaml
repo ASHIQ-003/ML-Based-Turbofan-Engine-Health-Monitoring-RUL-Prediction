@@ -1,0 +1,48 @@
+project:
+  name: TurbofanGuard
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  manifest_path: data/manifests/raw_checksums.json
+  subsets:
+    - FD001
+    - FD002
+    - FD003
+    - FD004
+
+rul:
+  default_cap: 125
+  comparison_caps:
+    - null
+    - 125
+
+splitting:
+  strategy: engine_disjoint
+  val_fraction: 0.20
+  n_cv_folds: 5
+  seed: 42
+
+evaluation:
+  nasa_score:
+    early_denom: 13.0
+    late_denom: 10.0
+
+stages:
+  stage_1_current:
+    models:
+      - linear_regression
+      - ridge_regression
+      - random_forest
+      - xgboost
+      - lightgbm
+    explainability:
+      - shap_tree_explainer
+  stage_2_planned:
+    models:
+      - lstm
+    investigations:
+      - early_prediction_checkpoints
+      - uncertainty_conformal_quantile
+      - cross_subset_generalization

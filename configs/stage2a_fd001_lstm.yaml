@@ -1,0 +1,56 @@
+experiment:
+  name: stage2a_fd001_lstm_benchmark
+  subset: FD001
+  split_manifest: data/processed/splits/FD001_splits.json
+  raw_dir: data/raw
+  stage1_cv5_summary: experiments/stage1/fd001_cv5_summary.csv
+  stage1_oof_summary: experiments/stage1/fd001_oof_per_engine_summary.csv
+  stage1_holdout_summary: experiments/stage1/fd001_holdout_summary.csv
+  seeds:
+    - 42
+    - 101
+    - 202
+
+features:
+  # seq_raw: 19 channels (cycle + 3 settings + 15 active sensors)
+  # seq_baselined: 34 channels (seq_raw + causal init_drift per active sensor)
+  sequence_modes:
+    - seq_raw
+    - seq_baselined
+  sequence_length: 30
+  init_baseline_cycles: 10
+  include_cycle: true
+  std_threshold: 1.0e-4
+  use_regime_normalization: false
+  scale_features: true
+
+targets:
+  rul_caps:
+    - 125
+    - null
+  eval_against_uncapped_truth: true
+  test_range_rul_threshold: 145
+
+evaluation:
+  early_denom: 13.0
+  late_denom: 10.0
+  cv_folds: 5
+  truncation_seeds:
+    - 42
+    - 101
+    - 202
+    - 303
+    - 404
+
+model:
+  name: lstm
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 256
+  max_epochs: 60
+  patience: 10
+  early_stop_val_fraction: 0.15
+  grad_clip_norm: 1.0

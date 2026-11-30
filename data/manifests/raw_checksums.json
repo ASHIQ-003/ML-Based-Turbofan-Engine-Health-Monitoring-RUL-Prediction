@@ -1,0 +1,81 @@
+{
+  "dataset": "NASA C-MAPSS (Zenodo 15346912)",
+  "raw_dir": "data/raw",
+  "files": {
+    "CMAPSSData.zip": {
+      "size_bytes": 12425978,
+      "md5": "79a22f36e80606c69d0e9e4da5bb2b7a",
+      "sha256": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f"
+    },
+    "Damage Propagation Modeling.pdf": {
+      "size_bytes": 434158,
+      "md5": "0d0cc7de80315acf1ac9e665b81a809c",
+      "sha256": "e7aaef80c177333f400a4c1099fe76e67d244569b9397c937ec4cd3ed5b44a27"
+    },
+    "readme.txt": {
+      "size_bytes": 2442,
+      "md5": "9e66b06d060c2f6fb03d4cc4029bc655",
+      "sha256": "4f5270554b775c67e73aff383c5436fd329d6e4cc3d3a116913276fae511269b"
+    },
+    "RUL_FD001.txt": {
+      "size_bytes": 429,
+      "md5": "8f4a8b3d2692b2f7d8e72b344927bf4b",
+      "sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+    },
+    "RUL_FD002.txt": {
+      "size_bytes": 1110,
+      "md5": "4b14b3e25fb98c645f5af6940206b699",
+      "sha256": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b"
+    },
+    "RUL_FD003.txt": {
+      "size_bytes": 428,
+      "md5": "93d593d8a0ea31bafd047470f3bad1f8",
+      "sha256": "df1e0566306b174a2de41c67a3e7a51877889598b78643fc3e5685259091b7cb"
+    },
+    "RUL_FD004.txt": {
+      "size_bytes": 1084,
+      "md5": "baab766b7287001b8c0262079fbd846a",
+      "sha256": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+    },
+    "test_FD001.txt": {
+      "size_bytes": 2228855,
+      "md5": "62316d1dd70f88a9a43a1e2690765437",
+      "sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851"
+    },
+    "test_FD002.txt": {
+      "size_bytes": 5734587,
+      "md5": "9c64d7b4f7520c12e0193df2cfe9e279",
+      "sha256": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02"
+    },
+    "test_FD003.txt": {
+      "size_bytes": 2826651,
+      "md5": "602bec683069f2460590f1b32ee77ec9",
+      "sha256": "299babd63c8d987cef079c4a425429f33b3a34797d803bbe2ad48c29dbd0d790"
+    },
+    "test_FD004.txt": {
+      "size_bytes": 6957759,
+      "md5": "b6ec46dbf47e0d71ffa40189b0a19238",
+      "sha256": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5"
+    },
+    "train_FD001.txt": {
+      "size_bytes": 3515356,
+      "md5": "259f340bac32ce6fa8894815600fa757",
+      "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
+    },
+    "train_FD002.txt": {
+      "size_bytes": 9082480,
+      "md5": "b6eaab2a6b589e5e41d43ca2f99e379b",
+      "sha256": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f"
+    },
+    "train_FD003.txt": {
+      "size_bytes": 4213862,
+      "md5": "81298e81977a53aa268ad500ac42b2d7",
+      "sha256": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2"
+    },
+    "train_FD004.txt": {
+      "size_bytes": 10350705,
+      "md5": "8b510e2c1460ba87214f58ceb3cd0266",
+      "sha256": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218"
+    }
+  }
+}

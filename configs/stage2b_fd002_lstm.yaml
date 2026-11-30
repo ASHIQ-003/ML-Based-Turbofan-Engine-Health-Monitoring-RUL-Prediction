@@ -1,0 +1,54 @@
+experiment:
+  name: stage2b_fd002_lstm_benchmark
+  subset: FD002
+  split_manifest: data/processed/splits/FD002_splits.json
+  raw_dir: data/raw
+  seeds:
+    - 42
+    - 101
+    - 202
+
+features:
+  sequence_modes:
+    - seq_raw
+    - seq_baselined
+  sequence_length: 30
+  init_baseline_cycles: 10
+  include_cycle: true
+  std_threshold: 1.0e-4
+  # FD002: 6 operating conditions — regime normalization is ON.
+  # KMeans centroids and per-regime sensor stats fitted on training partition only.
+  use_regime_normalization: true
+  n_regimes: 6
+  scale_features: true
+
+targets:
+  rul_caps:
+    - 125
+    - null
+  eval_against_uncapped_truth: true
+  test_range_rul_threshold: 145
+
+evaluation:
+  early_denom: 13.0
+  late_denom: 10.0
+  cv_folds: 5
+  truncation_seeds:
+    - 42
+    - 101
+    - 202
+    - 303
+    - 404
+
+model:
+  name: lstm
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 256
+  max_epochs: 60
+  patience: 10
+  early_stop_val_fraction: 0.15
+  grad_clip_norm: 1.0

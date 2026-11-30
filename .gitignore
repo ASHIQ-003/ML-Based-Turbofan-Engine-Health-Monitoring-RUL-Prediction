@@ -1,0 +1,26 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Large raw/processed data binaries (tracked via manifests/checksums instead)
+data/raw/*.zip
+data/raw/*.txt
+data/raw/*.pdf
+data/processed/
+
+# Model weights & experiment run dumps
+models/*.pkl
+models/*.joblib
+models/*.pt
+experiments/runs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
