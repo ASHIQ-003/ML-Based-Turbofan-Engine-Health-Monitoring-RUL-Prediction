@@ -15,9 +15,9 @@
 - **Stage 2A — FD001 Sequential LSTM Benchmark (Complete & Frozen):**
   - 2-layer causal PyTorch LSTM (`seq_raw` vs. `seq_baselined` with causal `init_drift` from first 10 cycles) on identical engine-disjoint splits ([docs/stage2a_results.md](docs/stage2a_results.md)).
   - Top Stage 2A model on `FD001` pooled OOF truncated (`N=100`, 5 draws): **LSTM (`seq_baselined`, `cap_125`)** — RMSE `12.30 ± 0.78`, MAE `9.02 ± 0.72`, $S_{100} = 258.7$.
-- **Stage 2B — Cross-Dataset Generalization (`FD002`, `FD003`, `FD004`) (In Progress):**
-  - Evaluates `LSTM` (`seq_baselined` & `seq_raw`) alongside `XGBoost` and `LightGBM` (Stage 1 configs) with train-only operating-regime normalization (`KMeans`, `n_regimes=6`) on multi-condition subsets (`FD002`, `FD004`) and dual fault modes (`FD003`, `FD004`).
-  - `FD003` complete (`LSTM seq_baselined cap_125` OOF RMSE `12.66 ± 1.79` vs `XGBoost` `13.93 ± 1.86` and `seq_raw` `19.33 ± 1.70`); `FD002` and `FD004` benchmark runs currently executing.
+- **Stage 2B — Cross-Dataset Generalization (`FD002`, `FD003`, `FD004`) (Complete):**
+  - Evaluates `LSTM` (`seq_baselined` & `seq_raw`) alongside `XGBoost` and `LightGBM` (Stage 1 configs) with train-only operating-regime normalization (`KMeans`, `n_regimes=6`) on multi-condition subsets (`FD002`, `FD004`) and dual fault modes (`FD003`, `FD004`) ([docs/stage2b_results.md](docs/stage2b_results.md)).
+  - `LSTM (seq_baselined, cap_125)` OOF truncated RMSE across all subsets: `FD002` `13.74 ± 0.38` (vs. `XGBoost` `14.95`), `FD003` `12.66 ± 1.79` (vs. `XGBoost` `13.93`), `FD004` `14.36 ± 0.50` (vs. `LightGBM` `15.74`), while `seq_raw` (`18.56–19.33`) consistently trails tree baselines. H3 regime-normalization ablation confirmed (`-21.4%` RMSE on `FD002`, `-39.1%` on `FD004` for `seq_baselined`).
 - **Stage 3 (Planned):** Early lifecycle checkpoints, calibrated uncertainty intervals (conformal/quantile), and final untouched official test-set evaluation.
 
 ## Repository Structure
