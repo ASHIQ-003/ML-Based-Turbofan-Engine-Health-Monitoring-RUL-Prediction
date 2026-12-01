@@ -71,7 +71,12 @@ Fixed operating-cycle checkpoints (`cycle_30`, `cycle_60`, `cycle_90`, `cycle_12
 
 ## 4. Split-Conformal Uncertainty Quantification (`capped_125`)
 
-Conformal quantiles were calibrated using the finite-sample $n+1$ rule $\lceil (n_{\text{cal}}+1)(1-\alpha) \rceil / n_{\text{cal}}$ on one truncated point per Calibration engine (RUL $\in [7, 145]$). All datasets have $n_{\text{cal}} \ge 20 \ge 19$, yielding finite quantiles at both 90% and 95% confidence.
+Conformal quantiles were calibrated using the finite-sample $n+1$ rule $\lceil (n_{\text{cal}}+1)(1-\alpha) \rceil / n_{\text{cal}}$ on one `per_engine_truncated` point per Calibration engine (RUL $\in [7, 145]$). All datasets have $n_{\text{cal}} \ge 20 \ge 19$, yielding finite quantiles at both 90% and 95% confidence.
+
+> [!IMPORTANT]
+> **Calibration scope & interval clipping:**
+> - **Target distribution:** Each dataset uses a single `per_engine_truncated` calibrator. Standard split-conformal marginal coverage guarantees ($1-\alpha$) apply to the `per_engine_truncated` evaluation distribution under exchangeability. Coverage reported at `50%`, `70%`, `90%` life-fraction and fixed-cycle (`cycle_30..120`) checkpoints is **empirical/diagnostic only** and does not carry a formal per-checkpoint conformal guarantee.
+> - **Clipping:** Prediction interval lower bounds are clipped at `0.0` (`clip_lower_zero=True`), while upper bounds are **not** clipped at `125` (even though the RUL target is capped at `125`). Near failure (e.g., `90%` checkpoint), $\hat{y} - q < 0$ clips the lower bound to `0.0`, which causes standard conformal MPIW to be smaller than $2q$.
 
 ### 4.1 LSTM (`seq_baselined, cap_125`) — PICP & MPIW by Dataset and Checkpoint
 
@@ -123,11 +128,17 @@ Full per-checkpoint tabular UQ rows are stored in `experiments/stage3/stage3_val
 
 ## 6. Limitations & Methodological Notes
 
-1. **Calibration sample size ($n_{\text{cal}} = 20$ on FD001/FD003):** While $n_{\text{cal}} = 20 \ge 19$ produces a finite 95% quantile, it corresponds to the sample maximum ($\lceil 21 \times 0.95 \rceil = 20$), making 95% intervals sensitive to the single largest calibration residual (e.g., FD001 LSTM standard 95% quantile jumps from `11.09` at 90% to `38.33` at 95%).
-2. **Single calibration distribution vs. lifecycle shift:** Calibrating on one random truncated point per calibration engine (`per_engine_truncated`) yields marginal coverage close to nominal on `per_engine_truncated` validation points, but **undercovers at early/mid-life checkpoints (`50%`)** under standard conformal (`0.55`–`0.76` at 90% on FD001/FD003/FD004) because error variance is larger early in life than near failure. Normalized conformal mitigates this on FD001 (`0.85`) and FD004 (`0.86`) by scaling intervals with 3-seed ensemble spread, at the expense of wider intervals when ensemble disagreement is high.
-3. **Tabular normalized conformal floor:** On FD001 (`xgboost`), the 3-seed ensemble standard deviation on calibration points fell below `scale_floor = 1.0`, causing normalized calibration quantiles to match standard quantiles (`18.17` / `27.35`), though test/val points with larger tree disagreement still expand.
-4. **Capped-125 saturation at early cycles:** At `cycle_30`, nearly all engines have `actual_RUL > 125`, so `capped_125` targets have near-zero variance (`FD003` target range = `0`, leaving `PINAW` undefined/blank). Uncapped errors at `cycle_30` remain large (`63.44–121.64` RMSE) because `cap_125` models intentionally cap predictions near `125`.
-5. **Single 60/20/20 split:** With `fit_fraction = 0.60`, the frozen LSTM models are trained on 60% of training engines (60 on FD001/FD003) rather than 80% as in Stage 2B 5-fold CV, which trades slightly higher validation variance for strict engine-disjoint calibration and validation isolation.
+1. **Conformal calibration scope (calibration vs. diagnostic checkpoint coverage):**
+   - A single `per_engine_truncated` calibrator is fit per `(subset, model_role, method)` using **one** residual score per calibration engine sampled from the `per_engine_truncated` distribution (no pooling across checkpoints).
+   - Consequently, the standard split-conformal marginal coverage interpretation ($1 - \alpha$) applies strictly to the `per_engine_truncated` target distribution under exchangeability.
+   - Empirical coverage reported at retrospective life-fraction checkpoints (`50%`, `70%`, `90%`) and fixed-cycle checkpoints (`30`, `60`, `90`, `120`) is **diagnostic only** and must not be interpreted as guaranteed conformal coverage at those shifted checkpoint distributions (for example, `50%` standard 90% PICP drops to `0.55`–`0.76` on FD001/FD003/FD004 due to higher early-life error variance). Normalized conformal mitigates this on FD001 (`0.85`) and FD004 (`0.86`) by scaling intervals with 3-seed ensemble spread, at the expense of wider intervals when ensemble disagreement is high.
+2. **Prediction interval clipping (`MPIW < 2q`):**
+   - Interval lower bounds are clipped at zero (`clip_lower_zero=True`: $\max(\hat{y} - \text{half\_width}, 0)$), whereas upper bounds are **not** clipped at `125` ($\hat{y} + \text{half\_width}$), even though the RUL evaluation target is capped at `125`.
+   - Whenever $\hat{y} - q < 0$ (most prominently near failure at the `90%` life-fraction checkpoint), clipping the lower bound to zero reduces interval width to $\hat{y} + q < 2q$ (e.g., FD001 95% standard conformal at `90%` life fraction has $q = 38.33$, nominal $2q = 76.65$, and realized `MPIW = 60.38`).
+3. **Calibration sample size ($n_{\text{cal}} = 20$ on FD001/FD003):** While $n_{\text{cal}} = 20 \ge 19$ produces a finite 95% quantile, it corresponds to the sample maximum ($\lceil 21 \times 0.95 \rceil = 20$), making 95% intervals sensitive to the single largest calibration residual (e.g., FD001 LSTM standard 95% quantile jumps from `11.09` at 90% to `38.33` at 95%).
+4. **Tabular normalized conformal floor:** On FD001 (`xgboost`), the 3-seed ensemble standard deviation on calibration points fell below `scale_floor = 1.0`, causing normalized calibration quantiles to match standard quantiles (`18.17` / `27.35`), though test/val points with larger tree disagreement still expand.
+5. **Capped-125 saturation at early cycles:** At `cycle_30`, nearly all engines have `actual_RUL > 125`, so `capped_125` targets have near-zero variance (`FD003` target range = `0`, leaving `PINAW` undefined/blank). Uncapped errors at `cycle_30` remain large (`63.44–121.64` RMSE) because `cap_125` models intentionally cap predictions near `125`.
+6. **Single 60/20/20 split:** With `fit_fraction = 0.60`, the frozen LSTM models are trained on 60% of training engines (60 on FD001/FD003) rather than 80% as in Stage 2B 5-fold CV, which trades slightly higher validation variance for strict engine-disjoint calibration and validation isolation.
 
 ---
 
