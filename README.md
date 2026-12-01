@@ -1,6 +1,6 @@
-# TurbofanGuard — ML-Based Turbofan Engine Health Monitoring and Remaining Useful Life Prediction
+# ML-Based-Turbofan-Engine-Health-Monitoring-RUL-Prediction
 
-**TurbofanGuard** is a leakage-controlled, reproducible machine learning research pipeline for estimating the **Remaining Useful Life (RUL)** and calibrated prediction intervals of simulated turbofan engines using the **NASA C-MAPSS** benchmark (`FD001`–`FD004`).
+**ML-Based-Turbofan-Engine-Health-Monitoring-RUL-Prediction** is a leakage-controlled, reproducible machine learning research pipeline for estimating the **Remaining Useful Life (RUL)** and calibrated prediction intervals of simulated turbofan engines using the **NASA C-MAPSS** benchmark (`FD001`–`FD004`).
 
 > **Scope & Safety Notice:** This is a benchmark research study built on simulated run-to-failure trajectories from NASA C-MAPSS. It is **not** deployed in real aircraft, has **not** been validated on live engine sensors, and must not be used for airworthiness or operational maintenance decisions.
 
@@ -28,7 +28,7 @@
 
 In condition-based predictive maintenance, **Remaining Useful Life (RUL)** is the number of operating cycles an engine can continue running before reaching functional failure. Accurate RUL estimation—paired with calibrated uncertainty intervals—enables maintenance teams to schedule inspections proactively rather than relying on fixed-interval overhauls or reacting to unexpected failures.
 
-TurbofanGuard implements an end-to-end, strictly causal research workflow:
+**ML-Based-Turbofan-Engine-Health-Monitoring-RUL-Prediction** implements an end-to-end, strictly causal research workflow:
 
 ```text
 Simulated sensor & operating-setting trajectories
