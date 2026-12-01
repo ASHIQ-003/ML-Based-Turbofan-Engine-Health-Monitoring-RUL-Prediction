@@ -1,0 +1,30 @@
+{
+  "stage": "stage3_part_b_official_test",
+  "git_commit": "9f67f098f3432c658e829a188bd9e2a6e43c3dab",
+  "freeze_manifest_sha256": "84f01398eee1369355958fff8f2269b3d9c81838770ad9e6f67df6c15f09d536",
+  "freeze_git_commit": "45ad4b92c69f880b9fa8045a973c685ca9ea8ff2",
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "raw_test_and_rul_sha256": {
+    "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca",
+    "test_FD002.txt": "de7b5bf7e998a985c378488480528b7c02cff1406a46740def362dda8d9b4e02",
+    "RUL_FD002.txt": "c851dd96a6ea6998d3c4a8f834d3c8013aa90e93a6ed950dc826ad0655b2906b",
+    "test_FD003.txt": "299babd63c8d987cef079c4a425429f33b3a34797d803bbe2ad48c29dbd0d790",
+    "RUL_FD003.txt": "df1e0566306b174a2de41c67a3e7a51877889598b78643fc3e5685259091b7cb",
+    "test_FD004.txt": "1dc675fff0624bac10786927c6715b37d1297657137400d2b1a3138d777a3ba5",
+    "RUL_FD004.txt": "196b836b85a95ac7fdbbf29c5fdf1657382eafa445644d114ffaaf50dc2975e1"
+  },
+  "outputs": {
+    "experiments/stage3/stage3_test_metrics.csv": "370e8675c3b27d19053101639bdc0a0229b24623eceffaf21b417e1c5856d2ea",
+    "experiments/stage3/stage3_test_uq_metrics.csv": "5c3f16fdf4f50d2964d30464dc4be43c1692dd76b795a239f52e01906ca4ae92",
+    "experiments/stage3/stage3_test_predictions.csv": "15ad3f9870f8d92ae746b64b2436d40f6fff72fb6fb96ca7537c0821cc01819b"
+  },
+  "figures": [
+    "reports/figures/stage3/03_stage3_official_test_rmse.png",
+    "reports/figures/stage3/04_stage3_official_test_uq.png"
+  ]
+}
