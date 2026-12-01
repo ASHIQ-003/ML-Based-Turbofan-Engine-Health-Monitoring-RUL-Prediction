@@ -23,18 +23,18 @@ Each official test engine is evaluated strictly at its **final observed cycle**,
 
 ### 1.2 Secondary Evaluation: Uncapped Official Targets ($\text{RUL}_{\text{true}}$)
 
-Because both models were trained on `cap_125` targets, predictions intentionally saturate near `125` on early-life engines whose true uncapped RUL exceeds `125` (especially on FD002 and FD004):
+Because both models were trained exclusively on `cap_125` targets, they cannot represent remaining useful life above 125 cycles and saturate near `125` on early-life test engines. Consequently, **FD002** and **FD004** — which contain a larger share of test engines truncated with true RUL $> 125$ — show substantially higher **uncapped** RMSE (`23.88–25.06` cycles) and uncapped PHM08 per engine (`13.91–33.56`) than their `capped_125` metrics (`11.02–12.54` RMSE; `2.31–3.40` PHM08 per engine). When comparing PHM08 across subsets, both total and per-engine mean (`PHM08 Mean`) should be inspected because test-set sizes differ (`100` vs `259` vs `248` engines):
 
-| Subset | $n_{\text{test}}$ | Model | Uncapped RMSE | Uncapped MAE | Uncapped $R^2$ | Uncapped PHM08 Total |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **FD001** | 100 | LSTM (`seq_baselined, cap_125`) | 12.90 | **8.88** | 0.904 | 292.38 |
-| **FD001** | 100 | XGBoost (`causal_temporal, cap_125`) | **12.31** | 8.89 | **0.912** | **195.56** |
-| **FD002** | 259 | LSTM (`seq_baselined, cap_125`) | **24.48** | **15.38** | **0.793** | 8,692.64 |
-| **FD002** | 259 | XGBoost (`causal_temporal, cap_125`) | 25.00 | 15.85 | 0.784 | **6,664.97** |
-| **FD003** | 100 | **LSTM (`seq_baselined, cap_125`)** | **12.87** | **9.27** | **0.903** | **282.83** |
-| **FD003** | 100 | XGBoost (`causal_temporal, cap_125`) | 13.66 | 10.13 | 0.891 | 285.58 |
-| **FD004** | 248 | **LSTM (`seq_baselined, cap_125`)** | **23.88** | **15.90** | **0.808** | **3,448.60** |
-| **FD004** | 248 | LightGBM (`causal_temporal, cap_125`) | 25.06 | 16.84 | 0.789 | 4,153.53 |
+| Subset | $n_{\text{test}}$ | Model | Uncapped RMSE | Uncapped MAE | Uncapped $R^2$ | Uncapped PHM08 Total | Uncapped PHM08 Mean |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **FD001** | 100 | LSTM (`seq_baselined, cap_125`) | 12.90 | **8.88** | 0.904 | 292.38 | 2.92 |
+| **FD001** | 100 | **XGBoost (`causal_temporal, cap_125`)** | **12.31** | 8.89 | **0.912** | **195.56** | **1.96** |
+| **FD002** | 259 | LSTM (`seq_baselined, cap_125`) | **24.48** | **15.38** | **0.793** | 8,692.64 | 33.56 |
+| **FD002** | 259 | XGBoost (`causal_temporal, cap_125`) | 25.00 | 15.85 | 0.784 | **6,664.97** | **25.73** |
+| **FD003** | 100 | **LSTM (`seq_baselined, cap_125`)** | **12.87** | **9.27** | **0.903** | **282.83** | **2.83** |
+| **FD003** | 100 | XGBoost (`causal_temporal, cap_125`) | 13.66 | 10.13 | 0.891 | 285.58 | 2.86 |
+| **FD004** | 248 | **LSTM (`seq_baselined, cap_125`)** | **23.88** | **15.90** | **0.808** | **3,448.60** | **13.91** |
+| **FD004** | 248 | LightGBM (`causal_temporal, cap_125`) | 25.06 | 16.84 | 0.789 | 4,153.53 | 16.75 |
 
 ---
 
@@ -79,11 +79,17 @@ Because both models were trained on `cap_125` targets, predictions intentionally
 
 ### Key Takeaways Answering the Three Review Questions
 1. **Does the LSTM advantage hold on official test sets?**
-   - **Condition-dependent:** LSTM wins clearly on the two-fault-mode datasets (**FD003**: `11.27` vs `11.97` RMSE; **FD004**: `11.02` vs `12.54` RMSE and `675.18` vs `844.33` PHM08), whereas **XGBoost** edges out LSTM on **FD001** (`11.01` vs `11.57`) and **FD002** (`11.83` vs `12.40`, with lower PHM08 `598.47` vs `732.53`, though LSTM has lower MAE `7.89` vs `8.37`). Freezing the LSTM at 60% training engines (`fit_fraction=0.60`) left slightly less training data than Stage 2B's 80% CV folds.
+   - **No — LSTM does not beat the tabular baseline on every subset.** Performance depends on dataset complexity:
+     - **FD004 (6 regimes, 2 fault modes):** LSTM improves `capped_125` RMSE by ~12.1% over LightGBM (`11.02` vs `12.54`) and reduces mean PHM08 from `3.40` to `2.72` per engine (`675.18` vs `844.33` total).
+     - **FD003 (1 regime, 2 fault modes):** LSTM wins on `capped_125` RMSE (`11.27` vs `11.97`) and MAE (`7.71` vs `8.59`), while XGBoost has a slightly lower PHM08 score (`244.23` total / `2.44` mean vs `247.09` total / `2.47` mean).
+     - **FD001 & FD002 (1 fault mode):** Frozen **XGBoost** outperforms LSTM on `capped_125` RMSE (`11.01` vs `11.57` on FD001; `11.83` vs `12.40` on FD002) and mean PHM08 (`1.69` vs `2.49` on FD001; `2.31` vs `2.83` on FD002), while LSTM retains lower MAE on FD002 (`7.89` vs `8.37`). Freezing the LSTM at 60% of training engines (`fit_fraction=0.60`) also gave it fewer training trajectories than Stage 2B's 80% CV folds.
 2. **Do predictions remain useful across all four operating conditions?**
-   - **Yes:** Across both single-regime (`FD001`, `FD003`) and 6-regime (`FD002`, `FD004`) subsets, frozen LSTM `capped_125` RMSE stays within `11.02–12.40` cycles ($R^2 = 0.917\text{–}0.934$), confirming that train-only regime normalization generalizes to unseen official test engines.
+   - **Yes:** Across both single-regime (`FD001`, `FD003`) and 6-regime (`FD002`, `FD004`) subsets, frozen LSTM `capped_125` RMSE stays within `11.02–12.40` cycles ($R^2 = 0.917\text{–}0.934$; mean PHM08 `2.47–2.83`), confirming that train-only regime normalization generalizes to unseen official test engines. However, `cap_125` predictions cannot represent uncapped RUL $> 125$, causing higher uncapped RMSE on FD002 and FD004 (`24.48` and `23.88`).
 3. **How well do internally calibrated intervals perform on unseen official test engines?**
-   - **95% intervals** generalize well overall (`0.96–0.98` standard LSTM on FD001–FD003; `0.984` normalized LSTM on FD004), while **90% intervals** show dataset-specific undercoverage where $n_{\text{cal}}=20$ quantiles are tight (FD001 standard LSTM: `0.750`; FD003 normalized LSTM: `0.780`) or where test engines sit near the upper cap.
+   - **Mixed — universal 95% or 90% conformal coverage is NOT achieved on the official test sets.** Several configurations under-cover their nominal levels due to calibration-to-test distribution shift and small calibration sample sizes ($n_{\text{cal}} = 20$ on FD001/FD003):
+     - **Under-covering at 90% nominal (LSTM):** FD001 Standard (`75.0%`), FD001 Normalized (`85.0%`), FD002 Normalized (`85.3%`), FD003 Standard (`89.0%`), and FD003 Normalized (`78.0%`); (Tabular: FD003 Standard `78.0%`, FD003 Normalized `70.0%`, FD004 Normalized `85.9%`).
+     - **Under-covering at 95% nominal (LSTM):** FD003 Normalized (`88.0%`) and FD004 Standard (`91.1%`); (Tabular: FD003 Standard `83.0%` and Normalized `86.0%`).
+     - Meanwhile, FD001/FD002/FD003 Standard LSTM (`98.0%`, `97.3%`, `96.0%`) and FD001/FD002/FD004 Normalized LSTM (`96.0%`, `95.8%`, `98.4%`) meet or exceed 95% empirically. These results reinforce that internal validation calibration does not automatically guarantee target coverage under test-set distribution shift.
 
 ---
 
