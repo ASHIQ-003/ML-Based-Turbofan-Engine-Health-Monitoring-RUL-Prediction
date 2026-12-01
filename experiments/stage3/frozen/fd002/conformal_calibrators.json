@@ -1,0 +1,61 @@
+{
+  "subset": "FD002",
+  "calibration_n_engines": 52,
+  "target_type": "capped_125",
+  "lstm": {
+    "standard": {
+      "confidence_levels": [
+        0.9,
+        0.95
+      ],
+      "normalized": false,
+      "scale_floor": 1.0,
+      "n_cal": 52,
+      "quantiles": {
+        "0.9": 33.554621378580734,
+        "0.95": 36.622446695963546
+      }
+    },
+    "normalized": {
+      "confidence_levels": [
+        0.9,
+        0.95
+      ],
+      "normalized": true,
+      "scale_floor": 1.0,
+      "n_cal": 52,
+      "quantiles": {
+        "0.9": 6.917131963655124,
+        "0.95": 16.642892809057408
+      }
+    }
+  },
+  "tabular": {
+    "standard": {
+      "confidence_levels": [
+        0.9,
+        0.95
+      ],
+      "normalized": false,
+      "scale_floor": 1.0,
+      "n_cal": 52,
+      "quantiles": {
+        "0.9": 24.883056640625,
+        "0.95": 29.61785888671875
+      }
+    },
+    "normalized": {
+      "confidence_levels": [
+        0.9,
+        0.95
+      ],
+      "normalized": true,
+      "scale_floor": 1.0,
+      "n_cal": 52,
+      "quantiles": {
+        "0.9": 19.586770264760254,
+        "0.95": 29.61785888671875
+      }
+    }
+  }
+}

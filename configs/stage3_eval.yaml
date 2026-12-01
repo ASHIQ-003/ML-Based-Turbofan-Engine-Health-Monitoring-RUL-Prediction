@@ -1,0 +1,62 @@
+experiment:
+  name: stage3_frozen_validation_and_uq
+  raw_dir: data/raw
+  manifest_path: data/manifests/raw_checksums.json
+  output_dir: experiments/stage3
+  figure_dir: reports/figures/stage3
+  split_seed: 42
+  fit_fraction: 0.60
+  cal_fraction: 0.20
+  val_fraction: 0.20
+  seeds:
+    - 42
+    - 101
+    - 202
+  stage1_config: configs/stage1_fd001.yaml
+
+subsets:
+  FD001:
+    stage2_config: configs/stage2a_fd001_lstm.yaml
+    use_regime_normalization: false
+    n_regimes: 6
+    tabular_comparator: xgboost
+  FD002:
+    stage2_config: configs/stage2b_fd002_lstm.yaml
+    use_regime_normalization: true
+    n_regimes: 6
+    tabular_comparator: xgboost
+  FD003:
+    stage2_config: configs/stage2b_fd003_lstm.yaml
+    use_regime_normalization: false
+    n_regimes: 6
+    tabular_comparator: xgboost
+  FD004:
+    stage2_config: configs/stage2b_fd004_lstm.yaml
+    use_regime_normalization: true
+    n_regimes: 6
+    tabular_comparator: lightgbm
+
+checkpoints:
+  life_fractions:
+    - 0.50
+    - 0.70
+    - 0.90
+  fixed_cycles:
+    - 30
+    - 60
+    - 90
+    - 120
+  rul_cap: 125
+
+uncertainty:
+  confidence_levels:
+    - 0.90
+    - 0.95
+  calibration_trunc_seed: 42
+  calibration_min_rul: 7
+  calibration_max_rul: 145
+  scale_floor: 1.0
+
+evaluation:
+  early_denom: 13.0
+  late_denom: 10.0
